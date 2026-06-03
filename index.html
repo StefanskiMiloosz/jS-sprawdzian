@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="PL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>bilety Kino galaxy</h2>
+    <form >
+        <label for="RokU">Podaj rok urodzenia:</label><br>
+        <input type="number" name="RokUrodzenia" id="RokU" placeholder="Rok urodzenia"><br><br>
+        
+        <label for="reg">Akceptuję regulamin</label><br><br>
+        <input type="checkbox" name="reg" id="reg" value="Regulamin"> 
+
+        <input type="button" value="Sprawdź" onclick="Sprawdz()">
+
+    </form>
+    <div id="wynik"></div>
+    <script>
+        function Sprawdz() {
+            let rok = document.getElementById("RokU").value;
+            let reg = document.getElementById("reg").checked;
+            let wynik = document.getElementById("wynik");
+            let wiek = 2026 - rok;
+            if (reg!=true) {
+                wynik.innerHTML = "Nie zaakceptowano regulaminu";
+            } 
+            else {
+                if (wiek < 12) {
+                    wynik.innerHTML = "Bilet dziecięcy";
+                } else if ((wiek >= 12) && (wiek < 18)) {
+                    wynik.innerHTML = "Bilet młodzieżowy";
+                } else if ((wiek >= 18) && (wiek < 65)) {
+                    wynik.innerHTML = "Bilet normalny";
+                } else {
+                    wynik.innerHTML = "Bilet seniora";
+                }
+            }
+
+        }
+
+    </script>
+</body>
+</html>
